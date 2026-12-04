@@ -5,6 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -12,6 +18,7 @@ import com.agentic.app.core.navigation.Route
 import com.agentic.app.core.navigation.Router
 import com.agentic.app.designsystem.AppTheme
 
+@OptIn(ExperimentalComposeUiApi::class)
 class MainActivity : ComponentActivity() {
     private val app: AppViewModel by viewModels {
         viewModelFactory {
@@ -24,7 +31,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             AppTheme {
-                RootScreen(app)
+                // Expose test tags as resource IDs for the whole window, so Maestro finds every screen,
+                // not only what the navigation container passes its modifier to.
+                Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+                    RootScreen(app)
+                }
             }
         }
     }

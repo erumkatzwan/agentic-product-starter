@@ -115,6 +115,8 @@ fun DSCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() ->
 }
 
 /** Design-system text input with a label and an optional error, matching the iOS `DSTextField` and web `TextField`. */
+// TODO: move password fields to OutlinedSecureTextField; PasswordVisualTransformation is deprecated in Compose.
+@Suppress("DEPRECATION")
 @Composable
 fun DSTextField(
     label: String,
