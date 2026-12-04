@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
@@ -19,20 +21,25 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 
 /** Design-system screen: top bar with title, optional back arrow and actions, on the theme background. */
@@ -127,26 +134,40 @@ fun DSTextField(
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.xs)) {
         Text(label, style = AppTheme.typography.caption, color = AppTheme.colors.textSecondary)
-        OutlinedTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = Modifier.fillMaxWidth().testTag(tag),
-            textStyle = AppTheme.typography.body,
-            singleLine = true,
-            isError = error != null,
-            placeholder = { Text(label, style = AppTheme.typography.body) },
-            visualTransformation = if (isSecure) PasswordVisualTransformation() else VisualTransformation.None,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = if (isSecure) KeyboardType.Password else KeyboardType.Email,
-                autoCorrectEnabled = false
-            ),
-            shape = RoundedCornerShape(AppTheme.radius.m),
-            colors = OutlinedTextFieldDefaults.colors(
-                unfocusedBorderColor = AppTheme.colors.controlBorder,
-                focusedBorderColor = AppTheme.colors.primary,
-                errorBorderColor = AppTheme.colors.error
-            )
+        val fieldModifier = Modifier.fillMaxWidth().testTag(tag)
+        val shape = RoundedCornerShape(AppTheme.radius.m)
+        val colors = OutlinedTextFieldDefaults.colors(
+            unfocusedBorderColor = AppTheme.colors.controlBorder,
+            focusedBorderColor = AppTheme.colors.primary,
+            errorBorderColor = AppTheme.colors.error
         )
+        if (isSecure) {
+            DSSecureField(
+                label = label,
+                value = value,
+                onValueChange = onValueChange,
+                modifier = fieldModifier,
+                isError = error != null,
+                shape = shape,
+                colors = colors
+            )
+        } else {
+            OutlinedTextField(
+                value = value,
+                onValueChange = onValueChange,
+                modifier = fieldModifier,
+                textStyle = AppTheme.typography.body,
+                singleLine = true,
+                isError = error != null,
+                placeholder = { Text(label, style = AppTheme.typography.body) },
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Email,
+                    autoCorrectEnabled = false
+                ),
+                shape = shape,
+                colors = colors
+            )
+        }
         if (error != null) {
             Text(
                 error,
@@ -156,6 +177,51 @@ fun DSTextField(
             )
         }
     }
+}
+
+/**
+ * Password input built on Material 3's [OutlinedSecureTextField], which replaces the deprecated
+ * `PasswordVisualTransformation`. It keeps `DSTextField`'s `value` / `onValueChange` API by syncing
+ * a `TextFieldState` both ways, so view models can still set or clear the password.
+ */
+@Composable
+private fun DSSecureField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier,
+    isError: Boolean,
+    shape: Shape,
+    colors: TextFieldColors
+) {
+    val state = rememberTextFieldState(value)
+    val latestValue by rememberUpdatedState(value)
+    val latestOnValueChange by rememberUpdatedState(onValueChange)
+
+    // Typing in the field -> caller.
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }.collect { text ->
+            if (text != latestValue) latestOnValueChange(text)
+        }
+    }
+    // Caller changes the value (for example clears it) -> field.
+    LaunchedEffect(value) {
+        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
+    }
+
+    OutlinedSecureTextField(
+        state = state,
+        modifier = modifier,
+        textStyle = AppTheme.typography.body,
+        isError = isError,
+        placeholder = { Text(label, style = AppTheme.typography.body) },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            autoCorrectEnabled = false
+        ),
+        shape = shape,
+        colors = colors
+    )
 }
 
 /** Design-system loading state, so every screen looks the same while waiting. */
