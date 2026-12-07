@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-07T17:03:01.949Z",
+  "source": "OSV (https://osv.dev)",
+  "packages": 751,
+  "counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2,
+    "unknown": 0
+  },
+  "apps": [
+    {
+      "app": "android",
+      "packages": 121,
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "app": "back-office",
+      "packages": 282,
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "app": "backend",
+      "packages": 53,
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "app": "web-app",
+      "packages": 277,
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "app": "website",
+      "packages": 18,
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "findings": [
+    {
+      "level": "low",
+      "app": "back-office",
+      "ecosystem": "npm",
+      "package": "minimatch",
+      "version": "11.0.8",
+      "fixed": "11.0.10",
+      "scope": "dev",
+      "id": "GHSA-3924-r96c-gp9w",
+      "cve": "CVE-2026-141514",
+      "summary": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+      "url": "https://osv.dev/vulnerability/GHSA-3924-r96c-gp9w"
+    },
+    {
+      "level": "low",
+      "app": "web-app",
+      "ecosystem": "npm",
+      "package": "minimatch",
+      "version": "11.0.8",
+      "fixed": "11.0.10",
+      "scope": "dev",
+      "id": "GHSA-3924-r96c-gp9w",
+      "cve": "CVE-2026-141514",
+      "summary": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+      "url": "https://osv.dev/vulnerability/GHSA-3924-r96c-gp9w"
+    }
+  ],
+  "notScanned": []
+}
