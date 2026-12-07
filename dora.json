@@ -1,0 +1,67 @@
+{
+  "repository": "erumkatzwan/agentic-product-starter",
+  "generatedAt": "2026-12-07T19:59:29.181Z",
+  "windowDays": 30,
+  "deploymentSource": "pull requests merged into main",
+  "metrics": {
+    "deploymentFrequency": {
+      "total": 56,
+      "perWeek": 13.1,
+      "level": "elite"
+    },
+    "leadTime": {
+      "medianHours": 0.1,
+      "changes": 56,
+      "level": "elite"
+    },
+    "changeFailureRate": {
+      "percent": 0,
+      "failures": 0,
+      "deployments": 56,
+      "level": "elite"
+    },
+    "timeToRestore": {
+      "medianHours": null,
+      "incidents": 0,
+      "open": 0,
+      "level": null
+    }
+  },
+  "history": [
+    {
+      "date": "2026-11-15",
+      "deploymentsPerWeek": 5.4,
+      "leadTimeHours": 0.1,
+      "changeFailurePercent": 0,
+      "timeToRestoreHours": null
+    },
+    {
+      "date": "2026-11-16",
+      "deploymentsPerWeek": 8.6,
+      "leadTimeHours": 0.1,
+      "changeFailurePercent": 0,
+      "timeToRestoreHours": null
+    },
+    {
+      "date": "2026-11-23",
+      "deploymentsPerWeek": 9.8,
+      "leadTimeHours": 0.1,
+      "changeFailurePercent": 0,
+      "timeToRestoreHours": null
+    },
+    {
+      "date": "2026-11-30",
+      "deploymentsPerWeek": 10.7,
+      "leadTimeHours": 0.1,
+      "changeFailurePercent": 0,
+      "timeToRestoreHours": null
+    },
+    {
+      "date": "2026-12-07",
+      "deploymentsPerWeek": 13.1,
+      "leadTimeHours": 0.1,
+      "changeFailurePercent": 0,
+      "timeToRestoreHours": null
+    }
+  ]
+}
